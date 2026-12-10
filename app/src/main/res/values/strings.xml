@@ -15,4 +15,16 @@
 
     <!-- Visual Crossing API key preference title -->
     <string name="omnijaws_visual_crossing_key" translatable="false">Visual Crossing API key</string>
+
+    <!-- Labels normally supplied by the ROM's shared resources -->
+    <string name="omnijaws_theme_light">Light</string>
+    <string name="omnijaws_theme_dark">Dark</string>
+    <string name="omnijaws_theme_system">System</string>
+    <string name="omnijaws_theme_follow_app">Follow app</string>
+    <string name="omnijaws_theme_follow_widget">Follow widget</string>
+    <string name="omnijaws_trans_semi">Semi-transparent</string>
+    <string name="omnijaws_trans_full">Transparent</string>
+    <string name="omnijaws_trans_solid">Solid</string>
+    <string name="omnijaws_icons_dark">Dark icons</string>
+    <string name="omnijaws_icons_light">Light icons</string>
 </resources>
