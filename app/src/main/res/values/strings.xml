@@ -32,4 +32,6 @@
     <string name="omnijaws_location_browse_activity_title">Choose location</string>
     <string name="omnijaws_weather_widget">Weather</string>
     <string name="omnijaws_weather_pebble_widget">Weather Pebble</string>
+    <string name="omnijaws_weather_widget_desc">Current weather and forecast</string>
+    <string name="omnijaws_weather_pebble_widget_desc">Compact weather forecast</string>
 </resources>
