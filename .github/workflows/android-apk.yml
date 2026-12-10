@@ -31,7 +31,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android SDK packages
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install project SDK packages
         run: |
           sdkmanager --licenses
           sdkmanager "platforms;android-33" "build-tools;33.0.2"
