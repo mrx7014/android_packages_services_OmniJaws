@@ -27,4 +27,9 @@
     <string name="omnijaws_trans_solid">Solid</string>
     <string name="omnijaws_icons_dark">Dark icons</string>
     <string name="omnijaws_icons_light">Light icons</string>
+    <string name="omnijaws_activity_title">OmniJaws Weather</string>
+    <string name="omnijaws_weather_config_title">Weather settings</string>
+    <string name="omnijaws_location_browse_activity_title">Choose location</string>
+    <string name="omnijaws_weather_widget">Weather</string>
+    <string name="omnijaws_weather_pebble_widget">Weather Pebble</string>
 </resources>
