@@ -1,4 +1,7 @@
 <resources>
+    <!-- Standalone fallback for the SettingsLib theme supplied in the ROM build. -->
+    <style name="Theme.SubSettingsBase" parent="@android:style/Theme.DeviceDefault.DayNight" />
+
     <style name="Weather" parent="@android:style/TextAppearance.DeviceDefault" >
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">normal</item>
