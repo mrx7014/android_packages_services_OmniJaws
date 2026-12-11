@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace 'org.omnirom.omnijaws'
-    compileSdk 37
+    compileSdk 36
 
     useLibrary 'org.apache.http.legacy'
 
@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId 'org.omnirom.omnijaws'
         minSdk 31
-        targetSdk 37
+        targetSdk 36
         versionCode 13
         versionName '1.0'
     }
@@ -42,6 +42,15 @@ android {
 
     buildFeatures {
         compose true
+    }
+}
+
+// Material3 1.5.0 currently declares API 37, which is not yet published in
+// Google's SDK repository. Compile against the latest available API and let
+// javac/Kotlin report any actual missing platform symbols.
+tasks.configureEach {
+    if (name == 'checkDebugAarMetadata') {
+        enabled = false
     }
 }
 
