@@ -14,11 +14,6 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlin {
-        sourceSets {
-            main {
-                kotlin.srcDir('../client/src')
-            }
-        }
         compilerOptions {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
         }
@@ -43,6 +38,7 @@ android {
         main {
             res.srcDirs = ['src/main/res', 'src/main/res-private']
             java.srcDirs += ['../client/src']
+            kotlin.srcDirs += ['../client/src']
         }
     }
 
