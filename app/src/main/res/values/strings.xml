@@ -5,33 +5,10 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-
-    <!-- Weather Providers -->
     <string name="omnijaws_provider_openweathermap" translatable="false">OpenWeatherMap</string>
     <string name="omnijaws_provider_metnorway" translatable="false">MET Norway</string>
     <string name="omnijaws_provider_pirate_weather" translatable="false">Pirate Weather</string>
     <string name="omnijaws_provider_openmeteo" translatable="false">Open-Meteo</string>
     <string name="omnijaws_provider_visualcrossing" translatable="false">Visual Crossing</string>
-
-    <!-- Visual Crossing API key preference title -->
     <string name="omnijaws_visual_crossing_key" translatable="false">Visual Crossing API key</string>
-
-    <!-- Labels normally supplied by the ROM's shared resources -->
-    <string name="omnijaws_theme_light">Light</string>
-    <string name="omnijaws_theme_dark">Dark</string>
-    <string name="omnijaws_theme_system">System</string>
-    <string name="omnijaws_theme_follow_app">Follow app</string>
-    <string name="omnijaws_theme_follow_widget">Follow widget</string>
-    <string name="omnijaws_trans_semi">Semi-transparent</string>
-    <string name="omnijaws_trans_full">Transparent</string>
-    <string name="omnijaws_trans_solid">Solid</string>
-    <string name="omnijaws_icons_dark">Dark icons</string>
-    <string name="omnijaws_icons_light">Light icons</string>
-    <string name="omnijaws_activity_title">OmniJaws Weather</string>
-    <string name="omnijaws_weather_config_title">Weather settings</string>
-    <string name="omnijaws_location_browse_activity_title">Choose location</string>
-    <string name="omnijaws_weather_widget">Weather</string>
-    <string name="omnijaws_weather_pebble_widget">Weather Pebble</string>
-    <string name="omnijaws_weather_widget_desc">Current weather and forecast</string>
-    <string name="omnijaws_weather_pebble_widget_desc">Compact weather forecast</string>
 </resources>
