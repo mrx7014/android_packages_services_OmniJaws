@@ -17,12 +17,10 @@
  */
 package org.omnirom.omnijaws;
 
+import android.app.Activity;
 import android.os.Bundle;
 
-import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
-import com.android.settingslib.widget.R;
-
-public class SettingsActivity extends CollapsingToolbarBaseActivity {
+public class SettingsActivity extends Activity {
 
     private final String TAG_OMNIJAWS = "OmniJaws";
 
@@ -30,7 +28,7 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        getFragmentManager().beginTransaction().replace(R.id.content_frame,
+        getFragmentManager().beginTransaction().replace(android.R.id.content,
                 new SettingsFragment(), TAG_OMNIJAWS)
                 .commit();
     }

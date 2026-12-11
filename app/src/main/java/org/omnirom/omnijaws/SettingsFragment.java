@@ -29,8 +29,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
-import android.widget.Switch;
-
 import com.android.internal.util.crdroid.OmniJawsClient;
 import org.omnirom.omnijaws.widget.WeatherAppWidgetProvider;
 
@@ -46,11 +44,8 @@ import androidx.preference.PreferenceManager;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreference;
 
-import com.android.settingslib.widget.MainSwitchPreference;
-import com.android.settingslib.widget.OnMainSwitchChangeListener;
-
 public class SettingsFragment extends PreferenceFragment implements OnPreferenceChangeListener,
-        WeatherLocationTask.Callback, OmniJawsClient.OmniJawsObserver, OnMainSwitchChangeListener {
+        WeatherLocationTask.Callback, OmniJawsClient.OmniJawsObserver {
 
     private static final String CHRONUS_ICON_PACK_INTENT = "com.dvtonder.chronus.ICON_PACK";
     private static final String DEFAULT_WEATHER_ICON_PACKAGE = "org.omnirom.omnijaws.google";
@@ -59,7 +54,7 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
     private ListPreference mProvider;
     private SwitchPreference mCustomLocation;
     private ListPreference mUnits;
-    private MainSwitchPreference mEnable;
+    private SwitchPreference mEnable;
     private boolean mTriggerPermissionCheck;
     private ListPreference mUpdateInterval;
     private CustomLocationPreference mLocation;
@@ -87,8 +82,8 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
         addPreferencesFromResource(R.xml.settings);
 
         final PreferenceScreen prefScreen = getPreferenceScreen();
-        mEnable = (MainSwitchPreference) findPreference(Config.PREF_KEY_ENABLE);
-        mEnable.addOnSwitchChangeListener(this);
+        mEnable = (SwitchPreference) findPreference(Config.PREF_KEY_ENABLE);
+        mEnable.setOnPreferenceChangeListener(this);
         mEnable.setChecked(Config.isEnabled(getContext()));
 
         mCustomLocation = (SwitchPreference) findPreference(Config.PREF_KEY_CUSTOM_LOCATION);
@@ -196,7 +191,21 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (preference == mProvider) {
+        if (preference == mEnable) {
+            boolean isChecked = (Boolean) newValue;
+            Config.setEnabled(getContext(), isChecked);
+            if (isChecked) {
+                enableService();
+                if (!mCustomLocation.isChecked()) {
+                    checkLocationEnabledInitial();
+                } else {
+                    forceRefreshWeatherSettings();
+                }
+            } else {
+                disableService();
+            }
+            return true;
+        } else if (preference == mProvider) {
             String value = (String) newValue;
             int idx = mProvider.findIndexOfValue(value);
             mProvider.setSummary(mProvider.getEntries()[idx]);
@@ -237,22 +246,6 @@ public class SettingsFragment extends PreferenceFragment implements OnPreference
             return true;
         }
         return false;
-    }
-
-    @Override
-    public void onSwitchChanged(Switch switchView, boolean isChecked) {
-        mEnable.setChecked(isChecked);
-        Config.setEnabled(getContext(), isChecked);
-        if (isChecked) {
-            enableService();
-            if (!mCustomLocation.isChecked()) {
-                checkLocationEnabledInitial();
-            } else {
-                forceRefreshWeatherSettings();
-            }
-        } else {
-            disableService();
-        }
     }
 
     private void showDialog() {
