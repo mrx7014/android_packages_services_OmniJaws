@@ -39,7 +39,7 @@ jobs:
       - name: Install Android SDK packages
         run: |
           sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platforms;android-37" "build-tools;37.0.0"
 
       - name: Build debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
