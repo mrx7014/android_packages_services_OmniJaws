@@ -14,6 +14,11 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlin {
+        sourceSets {
+            main {
+                kotlin.srcDir('../client/src')
+            }
+        }
         compilerOptions {
             jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
         }
